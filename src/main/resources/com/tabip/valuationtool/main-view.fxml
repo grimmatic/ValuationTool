@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.tabip.valuationtool.ValuationController"
+      styleClass="main-container"
+      stylesheets="@styles.css"
+      prefWidth="820"
+      prefHeight="900"
+      spacing="0">
+
+    <VBox styleClass="header-pane" spacing="4">
+        <HBox alignment="CENTER_LEFT" spacing="0">
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="Valuation Tool" styleClass="app-title"/>
+                <Label fx:id="subtitleLabel" text="DCF Değerleme Hesaplama Aracı" styleClass="app-subtitle"/>
+            </VBox>
+            <HBox alignment="CENTER_RIGHT" spacing="0">
+                <ToggleButton fx:id="langToggle" text="🌐 EN" styleClass="lang-toggle" onAction="#onLanguageToggle"/>
+            </HBox>
+        </HBox>
+    </VBox>
+
+    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+                style="-fx-background-color: #0f1117; -fx-background: #0f1117; -fx-border-color: transparent;"
+                VBox.vgrow="ALWAYS">
+        <VBox styleClass="content-area" spacing="20">
+
+            <VBox styleClass="card" spacing="16">
+                <Label fx:id="sectionInputsLabel" text="GİRDİLER" styleClass="section-title"/>
+
+                <GridPane styleClass="input-grid" hgap="16" vgap="14">
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                    </columnConstraints>
+
+                    <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                        <Label fx:id="label1" text="İndirgeme Oranı (%)" styleClass="field-label"/>
+                        <TextField fx:id="input1" styleClass="modern-field" promptText="Örn: 10" maxWidth="Infinity"/>
+                    </VBox>
+
+                    <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <Label fx:id="label2" text="Başlangıç Nakit Akışı" styleClass="field-label"/>
+                        <TextField fx:id="input2" styleClass="modern-field" promptText="Örn: 100000" maxWidth="Infinity"/>
+                    </VBox>
+
+                    <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                        <Label fx:id="label3" text="İlk 5 Yıl Büyüme Oranı (%)" styleClass="field-label"/>
+                        <TextField fx:id="input3" styleClass="modern-field" promptText="Örn: 15" maxWidth="Infinity"/>
+                    </VBox>
+
+                    <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                        <Label fx:id="label4" text="İkinci 5 Yıl Büyüme Oranı (%)" styleClass="field-label"/>
+                        <TextField fx:id="input4" styleClass="modern-field" promptText="Örn: 10" maxWidth="Infinity"/>
+                    </VBox>
+
+                    <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                        <Label fx:id="label5" text="Terminal Büyüme Oranı (%)" styleClass="field-label"/>
+                        <TextField fx:id="input5" styleClass="modern-field" promptText="Örn: 3" maxWidth="Infinity"/>
+                    </VBox>
+
+                </GridPane>
+            </VBox>
+
+            <HBox alignment="CENTER_RIGHT" spacing="12">
+                <Button fx:id="clearButton" text="Temizle" styleClass="clear-button" onAction="#onClearClick"/>
+                <Button fx:id="calcButton" text="Hesapla →" styleClass="calc-button" onAction="#onCalculateClick" defaultButton="true"/>
+            </HBox>
+
+            <GridPane hgap="20" vgap="20">
+                <columnConstraints>
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                </columnConstraints>
+
+                <VBox styleClass="result-card" spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <Label fx:id="resultLabel1" text="10 YILLIK TOPLAM DEĞER" styleClass="result-label"/>
+                    <Label fx:id="resultValue1" text="—" styleClass="result-placeholder"/>
+                    <Label fx:id="resultNote1" text="Hesaplama bekleniyor..." styleClass="result-note" wrapText="true"/>
+                </VBox>
+
+                <VBox styleClass="result-card" spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <Label fx:id="resultLabel2" text="TERMİNAL DEĞER" styleClass="result-label"/>
+                    <Label fx:id="resultValue2" text="—" styleClass="result-placeholder"/>
+                    <Label fx:id="resultNote2" text="Hesaplama bekleniyor..." styleClass="result-note" wrapText="true"/>
+                </VBox>
+            </GridPane>
+
+            <VBox styleClass="result-card" spacing="6"
+                  style="-fx-background-color: linear-gradient(to bottom right, #0d2f1f, #0d1f25); -fx-border-color: #1e4a3e;">
+                <Label fx:id="resultLabel3" text="TOPLAM DEĞERLEME" styleClass="result-label"/>
+                <Label fx:id="resultValue3" text="—" styleClass="result-placeholder"/>
+                <Label fx:id="resultNote3" text="Hesaplama bekleniyor..." styleClass="result-note" wrapText="true"/>
+            </VBox>
+
+            <Region prefHeight="12"/>
+
+        </VBox>
+    </ScrollPane>
+
+</VBox>
